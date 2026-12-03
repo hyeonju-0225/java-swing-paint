@@ -3,12 +3,12 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-// 사각형과 원처럼 두 점(시작점, 끝점)으로 만드는 도형의 공통 부분
+// 도형의 공통부분
 public abstract class BoxFigure extends Figure {
 
-    private final Point start;
-    private final Point end;
-    private final boolean filled;
+    private final Point start; // 마우스를 누른 점
+    private final Point end;  // 마우스를 뗸 점
+    private final boolean filled; // 채우기 여부
 
     protected BoxFigure(Color color, int strokeWidth, Point start, Point end, boolean filled) {
         super(color, strokeWidth);
@@ -19,7 +19,7 @@ public abstract class BoxFigure extends Figure {
 
     public boolean isFilled() { return filled; }
 
-    // 어느 방향으로 드래그해도 양수 크기의 사각형이 되도록 계산
+    // 위치와 크기 계산 절댓값을 써야 음수로 해도 그려짐
     @Override
     public Rectangle getBounds() {
         int x = Math.min(start.x, end.x);
@@ -29,9 +29,9 @@ public abstract class BoxFigure extends Figure {
         return new Rectangle(x, y, w, h);
     }
 
-    @Override
+    @Override // 그리기
     protected void drawShape(Graphics2D g) {
-        Rectangle r = getBounds();
+        Rectangle r = getBounds(); // 채우기면 fill 아니면 outline을 부른다.
         if (filled) {
             fill(g, r);
         } else {
@@ -43,12 +43,12 @@ public abstract class BoxFigure extends Figure {
 
     protected abstract void outline(Graphics2D g, Rectangle r);
 
-    @Override
+    @Override // 채우기면 FILL을 적고 아니면 LINE을 적는다.
     protected String extraInfo() {
         return filled ? "FILL" : "LINE";
     }
 
-    @Override
+    @Override // 두 점을 ex) 10,10 형태로 적는다
     protected String coordsToText() {
         return start.x + "," + start.y + " " + end.x + "," + end.y;
     }
