@@ -112,19 +112,16 @@ java -cp out Main
 javac -encoding UTF-8 -d out src\*.java test\*.java
 java -cp out PaintTest
 ```
+## 7. 사용 예시
 
-## 7. 실행 화면
+1. 위쪽 도구 모음에서 도구(펜, 직선, 사각형, 원, 지우개)를 고르고, 색과 굵기를 정함
+2. 그림 영역에서 마우스로 드래그하여 그림
+3. 잘못 그렸으면 Ctrl+Z로 되돌리고, Ctrl+Y로 다시하기
+4. 파일 → 저장으로 .pnt 파일에 저장하고, 파일 → 열기로 다시 불러옴
+5. 파일 → PNG로 내보내기로 이미지 파일 저장
+6. samples/broken_example.pnt를 열면 오류 창이 표시되고 기존 그림은 유지됨
 
-| 그림 그리기 | 되돌리기 전 (잘못 그린 선) |
-|---|---|
-| ![](docs/screenshots/01_main.png) | ![](docs/screenshots/02_before_undo.png) |
 
-| 저장하지 않고 새로 만들기 | 손상된 파일 열기 |
-|---|---|
-| ![](docs/screenshots/04_confirm_new.png) | ![](docs/screenshots/05_error_open.png) |
-
-- 색 선택 창: `docs/screenshots/03_color_chooser.png`
-- PNG 내보내기 결과: `docs/screenshots/06_export.png`
 
 ## 8. 테스트 결과
 
