@@ -2,7 +2,8 @@
 
 문제해결및실습: JAVA 개인 프로젝트 (2026-2)
 
-![실행 화면](docs/screenshots/01_main.png)
+<img width="685" height="497" alt="image" src="https://github.com/user-attachments/assets/36a95100-0c58-4990-869a-5a510048733c" />
+
 
 ## 1. 개요
 
