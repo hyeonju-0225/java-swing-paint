@@ -3,53 +3,69 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-// 도형의 공통부분
 public abstract class BoxFigure extends Figure {
 
-    private final Point start; // 마우스를 누른 점
-    private final Point end;  // 마우스를 뗸 점
-    private final boolean filled; // 채우기 여부
+    private int x1, y1;      // 마우스를 누른 위치
+    private int x2, y2;      // 마우스를 뗀 위치
+    private boolean filled;  // true면 채우기, false면 테두리만
 
     protected BoxFigure(Color color, int strokeWidth, Point start, Point end, boolean filled) {
         super(color, strokeWidth);
-        this.start = new Point(start);
-        this.end = new Point(end);
+        x1 = start.x;
+        y1 = start.y;
+        x2 = end.x;
+        y2 = end.y;
         this.filled = filled;
     }
 
-    public boolean isFilled() { return filled; }
-
-    // 위치와 크기 계산 절댓값을 써야 음수로 해도 그려짐
-    @Override
-    public Rectangle getBounds() {
-        int x = Math.min(start.x, end.x);
-        int y = Math.min(start.y, end.y);
-        int w = Math.abs(end.x - start.x);
-        int h = Math.abs(end.y - start.y);
-        return new Rectangle(x, y, w, h);
+    public boolean isFilled() {
+        return filled;
     }
 
-    @Override // 그리기
+    @Override
+    public Rectangle getBounds() {
+        int left = x1;
+        int top = y1;
+        if (x2 < left) left = x2;
+        if (y2 < top) top = y2;
+
+        int width = x2 - x1;
+        int height = y2 - y1;
+        if (width < 0) width = -width;    // 음수면 양수로 바꿔줌
+        if (height < 0) height = -height;
+
+        return new Rectangle(left, top, width, height);
+    }
+
+    // 채우기 모드인지 보고 fill이나 outline 중 하나를 부른다
+    @Override
     protected void drawShape(Graphics2D g) {
-        Rectangle r = getBounds(); // 채우기면 fill 아니면 outline을 부른다.
-        if (filled) {
-            fill(g, r);
-        } else {
-            outline(g, r);
+        Rectangle box = getBounds();
+        if (!filled) {
+            outline(g, box);
+            return;
         }
+        fill(g, box);
     }
 
     protected abstract void fill(Graphics2D g, Rectangle r);
 
     protected abstract void outline(Graphics2D g, Rectangle r);
 
-    @Override // 채우기면 FILL을 적고 아니면 LINE을 적는다.
+    // 저장할 때 채우기면 FILL, 아니면 LINE
+    @Override
     protected String extraInfo() {
-        return filled ? "FILL" : "LINE";
+        if (filled) {
+            return "FILL";
+        }
+        return "LINE";
     }
 
-    @Override // 두 점을 ex) 10,10 형태로 적는다
+    // 두 점을 "10,10 50,50" 형태로 만든다
+    @Override
     protected String coordsToText() {
-        return start.x + "," + start.y + " " + end.x + "," + end.y;
+        String startText = x1 + "," + y1;
+        String endText = x2 + "," + y2;
+        return startText + " " + endText;
     }
 }
